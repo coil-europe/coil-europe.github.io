@@ -19,7 +19,7 @@ window.COIL_CONTENT = {
   teamWork: [
     'Week 1: joint online welcome session with all teachers and students (two slots).',
     'During the COIL: your home teacher follows your progress, answers your questions and grades your deliverables. Your team tutor meets your team in week 4.',
-    'Weeks 5 and 6: joint workshops on regression in R and RStudio (Alena Mojsejová) and on clustering (Daniel Ruiz Romera).',
+    'Week 5: joint workshop on regression in R and RStudio (Alena Mojsejová).',
     'Week 8: all teachers attend the joint online presentation and give feedback to every team.',
     'At the end: the teachers coordinate the extra points and the certificates of participation.',
   ],
@@ -84,14 +84,15 @@ window.COIL_CONTENT = {
     {week: 5, start: '2026-11-16', phase: 'Methods', title: 'Regression and classification',
       activities: 'Joint regression workshop in R and RStudio, led by Alena Mojsejová (Sessions section). Relationships between indicators across European countries and over time, and simple classification models. Interpreting results in different institutional contexts.',
       goal: 'Your regression or classification model is estimated and interpreted.'},
-    {week: 6, start: '2026-11-23', phase: 'Methods', title: 'Dimensionality reduction and clustering',
-      activities: 'Joint clustering workshop, led by Daniel Ruiz Romera (Sessions section). Principal component analysis and clustering of countries: which European countries look alike, and where do Spain, Slovakia and Montenegro fall?',
-      deliverable: {submitLink: 'https://uses0-my.sharepoint.com/:f:/g/personal/druiz8_us_es/IgDz_jaMSNu4Tb8oQCcxRwlQAeClYW5ZI3mU-MKE7u8Fc_w', number: 2, name: 'Analysis report', who: 'Team', format: 'Report made with the Word template, saved as PDF + your analysis file (Python or R notebook, Gretl script or Power BI file). Add your dataset only if you used data from outside the COIL dataset',
+    // Changed on 26-nov-2026: no clustering workshop; deliverable 2 = descriptive statistics + regression only, deadline extended to Thursday 3 December.
+    {week: 6, start: '2026-11-23', phase: 'Methods', title: 'Analysis report',
+      activities: 'Finish your descriptive statistics and your regression or classification model, and write the analysis report (deliverable 2). There is no joint session this week. Clustering and PCA are not part of deliverable 2.',
+      deliverable: {due: '2026-12-03', note: 'Deadline extended to Thursday 3 December. The report covers descriptive statistics and regression (or classification) only: clustering and PCA are not required.',
+        submitLink: 'https://uses0-my.sharepoint.com/:f:/g/personal/druiz8_us_es/IgDz_jaMSNu4Tb8oQCcxRwlQAeClYW5ZI3mU-MKE7u8Fc_w', number: 2, name: 'Analysis report', who: 'Team', format: 'Report made with the Word template, saved as PDF + your analysis file (Python or R notebook, Gretl script or Power BI file). Add your dataset only if you used data from outside the COIL dataset',
         files: ['Team X – Deliverable 2.pdf', 'Team X – Deliverable 2 – Analysis (.ipynb, .Rmd, .qmd, .inp, .gretl or .pbix)'],
         include: ['Data: the dataset you analysed and a data dictionary (name, code, definition, unit, source and years of every variable), with missing values and how you handled them.',
           'Exploratory analysis: descriptive statistics and at least three charts, one comparing Spain, Slovakia and Montenegro with the rest of Europe.',
           'Regression or classification: model specification, results table and interpretation in plain English.',
-          'PCA and clustering: variance explained, number of clusters and why, and where Spain, Slovakia and Montenegro fall.',
           'Limitations (sample size, missing data, causality) and your three main conclusions.',
           'A short note on your use of AI tools (which tool, for what, and how you checked the result), or a sentence saying you did not use any.']}},
     {week: 7, start: '2026-11-30', phase: 'Communication', title: 'Dashboard, feedback and rehearsal',
@@ -114,7 +115,7 @@ window.COIL_CONTENT = {
   // poll: link to the vote on the dates and times (e.g. Microsoft Forms), shown until the meeting links are published.
   // slots: when = day and time of each slot; link = its Teams meeting link, pasted here by the teachers ('' = not published yet).
   // recording: link to the recording, pasted after the session ('' = not yet). slides: PDF of the session slides.
-  sessionsIntro: 'There are five joint online sessions with students and teachers of the three universities, on Microsoft Teams, of 45 minutes at most: the kick-off, feedback on your proposals, a regression workshop, a clustering workshop and the final presentations. Some sessions are given twice, at two different times, so that they fit the timetables of the three universities; others are one session for all teams. If you cannot attend, the recording and the slides of every session are published here afterwards. The rest of the time you work with your team: meet at least once a week, and ask your home teacher whenever you need help.',
+  sessionsIntro: 'There are four joint online sessions with students and teachers of the three universities, on Microsoft Teams, of 45 minutes at most: the kick-off, feedback on your proposals, a regression workshop and the final presentations. Some sessions are given twice, at two different times, so that they fit the timetables of the three universities; others are one session for all teams. If you cannot attend, the recording and the slides of every session are published here afterwards. The rest of the time you work with your team: meet at least once a week, and ask your home teacher whenever you need help.',
   sessionRules: [
     'The link to each session is published on this website (Sessions section and Home page). You do not need an account of another university: open the link and join from the browser or the Teams app.',
     'When a session is given in two slots (A and B), the content is the same and your team attends one slot together, because part of the session is work in team break-out rooms. For the final presentations the teachers assign the slot of each team.',
@@ -156,14 +157,7 @@ window.COIL_CONTENT = {
         {min: 0, item: 'Regression in R and RStudio with the COIL data: estimating the model and reading the results table, led by Alena Mojsejová.'},
         {min: 0, item: 'Questions from the teams about their own models.'},
       ]},
-    {week: 6, recording: '', slides: '', title: 'Clustering workshop', duration: '45 minutes', poll: '', teacher: 'Daniel Ruiz Romera',
-      slots: [{label: 'All teams', when: 'Week of 23 November 2026, day and time to be confirmed', link: ''}],
-      goal: 'Group European countries by their indicators and see where Spain, Slovakia and Montenegro fall.',
-      prepare: ['Bring the indicators your team wants to use to compare countries.', 'Section 6 of the methods module (Resources) explains clustering step by step.'],
-      agenda: [
-        {min: 0, item: 'Clustering of countries with the COIL data: choosing variables, standardising and the number of groups, led by Daniel Ruiz Romera.'},
-        {min: 0, item: 'Questions from the teams before deliverable 2 (Sunday 29 November).'},
-      ]},
+    // Week 6 clustering workshop cancelled on 26-nov-2026 (clustering left out of deliverable 2).
     {week: 8, recording: '', slides: 'docs/slides/COIL_4_final_presentations.pdf', title: 'Final presentations', duration: '45 minutes', poll: '',
       slots: [{label: 'Slot A', when: 'Date and time to be confirmed', link: ''}, {label: 'Slot B', when: 'Date and time to be confirmed', link: ''}],
       goal: 'Present your project to students and teachers of the three universities. Compulsory to receive the extra points. The teachers tell each team in which slot it presents.',
@@ -255,7 +249,7 @@ window.COIL_CONTENT = {
     {title: 'The project step by step',
       items: ['Weeks 1–2: get to know each other, form teams and choose a question that can be answered with data from several countries (deliverable 1).',
         'Weeks 3–4: prepare the data and explore it. Document every variable and every change you make.',
-        'Weeks 5–6: apply the methods of the course (regression, classification, dimensionality reduction and clustering) and interpret the results in each national context (deliverable 2).',
+        'Weeks 5–6: describe your data and estimate a regression (or classification) model, and interpret the results in each national context (deliverable 2, due Thursday 3 December).',
         'Week 7: turn your results into a clear dashboard for a non-specialist audience, give feedback to another team and rehearse.',
         'Week 8: present to students and teachers of the three universities and write your final reflection (deliverable 3).']},
     {title: 'Using the data',
@@ -267,7 +261,7 @@ window.COIL_CONTENT = {
     {title: 'Deliverables and assessment',
       text: ['There are three deliverables: in week 2, week 6 and week 8 (see the Submit section and the schedule). Each university grades its own students.',
         'The COIL gives you additional points on top of your course grade: up to 1 extra point (out of 10) at the University of Seville, and up to 20 extra points (out of 100) at the Technical University of Košice and the University of Montenegro. The extra points are awarded to students who complete the final presentation of the project in week 8.'],
-      items: ['Each deliverable is due on Sunday at 23:59 CET of its week and is uploaded in the Submit section of this website.',
+      items: ['Each deliverable is due on Sunday at 23:59 CET of its week and is uploaded in the Submit section of this website. Exception: deliverable 2 is due on Thursday 3 December.',
         'If you cannot meet a deadline, tell your team and your teacher before the deadline, not after.',
         'Final dashboard: an interactive link, or a PDF or screenshots if Power BI publishing is not allowed in your university account.',
         'The final team projects will be shown in the Projects section of this website (team name and topic only, no personal data).']},
@@ -316,11 +310,11 @@ window.COIL_CONTENT = {
       {q: 'We are in different countries. What about time zones?',
         a: 'Spain, Slovakia and Montenegro are all in the same time zone (CET), so meetings are easy to schedule.'},
     ]},
-    {group: 'Joint sessions', icon: 'video', intro: 'The five online sessions: slots, attendance, links and recordings.', items: [
+    {group: 'Joint sessions', icon: 'video', intro: 'The four online sessions: slots, attendance, links and recordings.', items: [
       {q: 'Why do some sessions have two slots?',
-        a: 'So that every student can attend despite the different timetables of the three universities. The two slots are at different times, and have the same content. Your team attends one slot together, because part of every session is work in team break-out rooms. For the final presentations the teachers assign the slot. The feedback session and the two workshops (regression and clustering) are one session for all teams.'},
+        a: 'So that every student can attend despite the different timetables of the three universities. The two slots are at different times, and have the same content. Your team attends one slot together, because part of every session is work in team break-out rooms. For the final presentations the teachers assign the slot. The feedback session and the regression workshop are one session for all teams.'},
       {q: 'Are the joint sessions compulsory?',
-        a: 'The final presentation (week 8) is required to receive the extra points. The other four are strongly recommended. If you cannot attend one, tell your home teacher and your team in advance.'},
+        a: 'The final presentation (week 8) is required to receive the extra points. The other three are strongly recommended. If you cannot attend one, tell your home teacher and your team in advance.'},
       {q: 'I cannot attend a session. Will I miss it?',
         a: 'No. One slot of every session is recorded and the recording and the slides are published in the Sessions section of this website, usually within two days. Watch it before your next team meeting. Break-out rooms are not recorded, so ask your team what they agreed.'},
       {q: 'Where do I find the session links?',
@@ -328,7 +322,7 @@ window.COIL_CONTENT = {
     ]},
     {group: 'Deliverables and grades', icon: 'check', intro: 'How and when to submit, grades, extra points and the certificate.', items: [
       {q: 'How and when do we submit?',
-        a: 'In the Submit section of this website, with the button of each deliverable. Each deliverable is due on Sunday at 23:59 CET of its week: week 2, week 6 and week 8.'},
+        a: 'In the Submit section of this website, with the button of each deliverable. Each deliverable is due on Sunday at 23:59 CET of its week (week 2 and week 8), except deliverable 2, which is due on Thursday 3 December.'},
       {q: 'What if we cannot meet a deadline?',
         a: 'Tell your team and your home teacher before the deadline, not after.'},
       {q: 'Power BI does not let me publish my dashboard. What now?',

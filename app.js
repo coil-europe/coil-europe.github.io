@@ -82,9 +82,11 @@
   }
   $('calendario').innerHTML = html;
 
-  // Deliverable due date: the Sunday of the same week
-  const vence = (s) => { const d = new Date(s.start + 'T00:00:00'); d.setDate(d.getDate() + 6);
-    return d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}) + ', 23:59 CET'; };
+  // Deliverable due date: the Sunday of the same week, unless the deliverable has its own "due" date (extension)
+  const finEntrega = (s) => { const e = s.deliverable;
+    const d = e && e.due ? new Date(e.due + 'T23:59:00') : new Date(s.start + 'T23:59:00');
+    if (!(e && e.due)) d.setDate(d.getDate() + 6); return d; };
+  const vence = (s) => finEntrega(s).toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}) + ', 23:59 CET';
   // Session and submission links: a button when published, a note when not yet.
   // Every session has two slots (different times), each with its own Teams link.
   const franjas = (x) => {
@@ -115,7 +117,7 @@
   {
     const dia = 864e5;
     const estado = (s) => {
-      const fin = new Date(s.start + 'T23:59:00'); fin.setDate(fin.getDate() + 6);
+      const fin = finEntrega(s);
       const dias = Math.ceil((fin - new Date()) / dia);
       if (dias < 0) return '<span class="estado cerrado">Deadline passed</span>';
       if (dias === 0) return '<span class="estado urgente">Due today</span>';
@@ -217,7 +219,7 @@
     const s = enCurso || C.schedule.find((x) => new Date(x.start + 'T00:00:00') > hoy) || C.schedule[C.schedule.length - 1];
     const empezado = !!enCurso;
     const fin = (x) => { const d = new Date(x.start + 'T00:00:00'); d.setDate(d.getDate() + 6); d.setHours(23, 59); return d; };
-    const prox = C.schedule.find((x) => x.deliverable && fin(x) >= hoy);
+    const prox = C.schedule.find((x) => x.deliverable && finEntrega(x) >= hoy);
     const proxSes = (C.sessions || []).find((x) => fin(C.schedule.find((y) => y.week === x.week)) >= hoy);
     $('esta-semana').innerHTML = `<p class="etiqueta">${empezado ? 'This week' : 'Coming up'} · Week ${s.week}: ${esc(s.title)}</p>
       ${prox ? `<p class="esta-entrega">Next deliverable: <strong>${esc(prox.deliverable.name)}</strong> · ${esc(prox.deliverable.who)} · due <strong>${esc(vence(prox))}</strong> ${botonEnvio(prox.deliverable)}</p>` : ''}
