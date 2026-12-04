@@ -100,13 +100,13 @@ window.COIL_CONTENT = {
       goal: 'Final dashboard and slides ready after feedback from another team; the presentation has been rehearsed.'},
     // Changed on 4-dec-2026: no joint session in week 8; each team records a video presentation instead.
     {week: 8, start: '2026-12-07', phase: 'Presentation', title: 'Video presentation and reflection',
-      activities: 'Record your team video presentation (maximum 5 minutes, every member presents a part with the camera on) and upload it with your slides. There is no joint session this week. Write your final reflection.',
+      activities: 'Record your team video presentation (maximum 10 minutes, every member presents a part with the camera on) and upload it with your slides. There is no joint session this week. Write your final reflection.',
       deliverable: {submitLink: 'https://uses0-my.sharepoint.com/:f:/g/personal/druiz8_us_es/IgDehibFuVQLTpNLiAGMQdceAQzV73bbAqfZzPBQzvZqPJ8', number: 3, name: 'Video presentation and reflection', who: 'Team (slides and video) + individual (reflection)',
-        format: 'Video of 5 minutes at most (.mp4) + slides made with the PowerPoint template (maximum 6 slides, dashboard on slide 5) + one-page individual reflection made with the Word template, saved as PDF',
+        format: 'Video of 10 minutes at most (.mp4) + slides made with the PowerPoint template (maximum 10 slides, dashboard included) + one-page individual reflection made with the Word template, saved as PDF',
         files: ['Team X – Video.mp4', 'Team X – Slides (.pptx or .pdf)', 'Team X – Surname – Reflection.pdf'],
         note: 'Record the video as a Microsoft Teams meeting of your team (with recording on and your slides shared) or as a PowerPoint recording, and export it as .mp4. The video, the slides and the reflections are all due on Sunday 13 December at 23:59 CET.',
-        include: ['Dashboard, on slide 5 of your slides (a screenshot, and the link if it is online): your question, the data, three key findings and limitations, for a non-specialist audience.',
-          'Video presentation of 5 minutes at most: every team member presents a part, with the camera on. This is required to receive the extra points.',
+        include: ['Dashboard, in your slides (a screenshot, and the link if it is online): your question, the data, three key findings and limitations, for a non-specialist audience.',
+          'Video presentation of 10 minutes at most: every team member presents a part, with the camera on. This is required to receive the extra points.',
           'Final individual reflection (300–400 words): what did you learn about data analysis, about working internationally and about yourself?',
           'A short note on your use of AI tools (which tool, for what, and how you checked the result), or a sentence saying you did not use any.']}},
   ],
@@ -206,7 +206,7 @@ window.COIL_CONTENT = {
   // Template files shown in the Submit section (the Word file is built by presentaciones/construir_plantilla.js)
   templateFiles: [
     {title: 'Word template for deliverable 1, the report of deliverable 2 and your final reflection. Keep only the part of your deliverable, replace the grey text and save it as PDF.', files: [['Word', 'docs/COIL_deliverable_template.docx']]},
-    {title: 'PowerPoint template for your final video presentation (week 8), with your dashboard on slide 5.', files: [['PowerPoint', 'docs/slides/COIL_student_templates.pptx'], ['PDF', 'docs/slides/COIL_student_templates.pdf']]},
+    {title: 'PowerPoint template for your final video presentation (week 8): up to 10 slides, with your dashboard.', files: [['PowerPoint', 'docs/slides/COIL_student_templates.pptx'], ['PDF', 'docs/slides/COIL_student_templates.pdf']]},
   ],
 
   // Contents of the Word template (charter, topic proposal and data dictionary)
@@ -243,7 +243,7 @@ window.COIL_CONTENT = {
         'Weeks 3–4: prepare the data and explore it. Document every variable and every change you make.',
         'Weeks 5–6: describe your data and estimate a regression (or classification) model, and interpret the results in each national context (deliverable 2, due Thursday 3 December).',
         'Week 7: turn your results into a clear dashboard for a non-specialist audience, give feedback to another team and rehearse.',
-        'Week 8: record a 5-minute team video presentation and write your final reflection (deliverable 3).']},
+        'Week 8: record a 10-minute team video presentation and write your final reflection (deliverable 3).']},
     {title: 'Using the data',
       items: ['Start from the COIL dataset; you may add other sources if you document them.',
         'Always cite the source of each indicator (World Bank, IMF, Eurostat…).',
@@ -349,7 +349,7 @@ window.COIL_CONTENT = {
     ]},
     {group: 'Templates for your deliverables', items: [
       {title: 'Word template: deliverable 1, the report of deliverable 2 and your final reflection', files: [['Word', 'docs/COIL_deliverable_template.docx']]},
-      {title: 'PowerPoint template: the six slides of your final video presentation (week 8)', files: [['PowerPoint', 'docs/slides/COIL_student_templates.pptx'], ['PDF', 'docs/slides/COIL_student_templates.pdf']]},
+      {title: 'PowerPoint template for your final video presentation (week 8), up to 10 slides', files: [['PowerPoint', 'docs/slides/COIL_student_templates.pptx'], ['PDF', 'docs/slides/COIL_student_templates.pdf']]},
     ]},
   ],
 
