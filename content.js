@@ -15,12 +15,12 @@ window.COIL_CONTENT = {
     {name: 'University of Montenegro', country: 'Montenegro', logo: 'img/uom.svg', url: 'https://www.ucg.ac.me'},
   ],
 
-  teamIntro: 'The COIL is designed and run jointly by teachers from the three universities. We share the schedule, the dataset and the final presentation, and each of us guides and grades the students of our own university.',
+  teamIntro: 'The COIL is designed and run jointly by teachers from the three universities. We share the schedule, the dataset and the final projects, and each of us guides and grades the students of our own university.',
   teamWork: [
     'Week 1: joint online welcome session with all teachers and students (two slots).',
     'During the COIL: your home teacher follows your progress, answers your questions and grades your deliverables. Your team tutor meets your team in week 4.',
     'Week 5: joint workshop on regression in R and RStudio (Alena Mojsejová).',
-    'Week 8: all teachers attend the joint online presentation and give feedback to every team.',
+    'Week 8: all teachers watch the video presentation of every team and give written feedback.',
     'At the end: the teachers coordinate the extra points and the certificates of participation.',
   ],
 
@@ -96,16 +96,17 @@ window.COIL_CONTENT = {
           'Limitations (sample size, missing data, causality) and your three main conclusions.',
           'A short note on your use of AI tools (which tool, for what, and how you checked the result), or a sentence saying you did not use any.']}},
     {week: 7, start: '2026-11-30', phase: 'Communication', title: 'Dashboard, feedback and rehearsal',
-      activities: 'Design the dashboard for a non-specialist audience, exchange feedback with another team, prepare the presentation and rehearse online.',
+      activities: 'Design the dashboard for a non-specialist audience, exchange feedback with another team, prepare the presentation and rehearse it online.',
       goal: 'Final dashboard and slides ready after feedback from another team; the presentation has been rehearsed.'},
-    {week: 8, start: '2026-12-07', phase: 'Presentation', title: 'Joint online presentation and reflection',
-      activities: 'All teams present to students and teachers from the three universities. Closing discussion.',
-      deliverable: {submitLink: 'https://uses0-my.sharepoint.com/:f:/g/personal/druiz8_us_es/IgDehibFuVQLTpNLiAGMQdceAQzV73bbAqfZzPBQzvZqPJ8', number: 3, name: 'Final presentation and reflection', who: 'Team (slides and presentation) + individual (reflection)',
-        format: 'Slides made with the PowerPoint template (maximum 6 slides, 5-minute presentation, dashboard on slide 5) + one-page individual reflection made with the Word template, saved as PDF',
-        files: ['Team X – Slides (.pptx or .pdf)', 'Team X – Surname – Reflection.pdf'],
-        note: 'Upload the slides before the joint presentation. The reflection is due on Sunday.',
+    // Changed on 4-dec-2026: no joint session in week 8; each team records a video presentation instead.
+    {week: 8, start: '2026-12-07', phase: 'Presentation', title: 'Video presentation and reflection',
+      activities: 'Record your team video presentation (maximum 5 minutes, every member presents a part with the camera on) and upload it with your slides. There is no joint session this week. Write your final reflection.',
+      deliverable: {submitLink: 'https://uses0-my.sharepoint.com/:f:/g/personal/druiz8_us_es/IgDehibFuVQLTpNLiAGMQdceAQzV73bbAqfZzPBQzvZqPJ8', number: 3, name: 'Video presentation and reflection', who: 'Team (slides and video) + individual (reflection)',
+        format: 'Video of 5 minutes at most (.mp4) + slides made with the PowerPoint template (maximum 6 slides, dashboard on slide 5) + one-page individual reflection made with the Word template, saved as PDF',
+        files: ['Team X – Video.mp4', 'Team X – Slides (.pptx or .pdf)', 'Team X – Surname – Reflection.pdf'],
+        note: 'Record the video as a Microsoft Teams meeting of your team (with recording on and your slides shared) or as a PowerPoint recording, and export it as .mp4. The video, the slides and the reflections are all due on Sunday 13 December at 23:59 CET.',
         include: ['Dashboard, on slide 5 of your slides (a screenshot, and the link if it is online): your question, the data, three key findings and limitations, for a non-specialist audience.',
-          'Slides and live presentation in the joint online session: every team member presents a part. This is required to receive the extra points.',
+          'Video presentation of 5 minutes at most: every team member presents a part, with the camera on. This is required to receive the extra points.',
           'Final individual reflection (300–400 words): what did you learn about data analysis, about working internationally and about yourself?',
           'A short note on your use of AI tools (which tool, for what, and how you checked the result), or a sentence saying you did not use any.']}},
   ],
@@ -115,14 +116,14 @@ window.COIL_CONTENT = {
   // poll: link to the vote on the dates and times (e.g. Microsoft Forms), shown until the meeting links are published.
   // slots: when = day and time of each slot; link = its Teams meeting link, pasted here by the teachers ('' = not published yet).
   // recording: link to the recording, pasted after the session ('' = not yet). slides: PDF of the session slides.
-  sessionsIntro: 'There are four joint online sessions with students and teachers of the three universities, on Microsoft Teams, of 45 minutes at most: the kick-off, feedback on your proposals, a regression workshop and the final presentations. Some sessions are given twice, at two different times, so that they fit the timetables of the three universities; others are one session for all teams. If you cannot attend, the recording and the slides of every session are published here afterwards. The rest of the time you work with your team: meet at least once a week, and ask your home teacher whenever you need help.',
+  sessionsIntro: 'There are three joint online sessions with students and teachers of the three universities, on Microsoft Teams, of 45 minutes at most: the kick-off, feedback on your proposals and a regression workshop. The final presentation (week 8) is a video recorded by each team, not a session. Some sessions are given twice, at two different times, so that they fit the timetables of the three universities; others are one session for all teams. If you cannot attend, the recording and the slides of every session are published here afterwards. The rest of the time you work with your team: meet at least once a week, and ask your home teacher whenever you need help.',
   sessionRules: [
     'The link to each session is published on this website (Sessions section and Home page). You do not need an account of another university: open the link and join from the browser or the Teams app.',
-    'When a session is given in two slots (A and B), the content is the same and your team attends one slot together, because part of the session is work in team break-out rooms. For the final presentations the teachers assign the slot of each team.',
+    'When a session is given in two slots (A and B), the content is the same and your team attends one slot together, because part of the session is work in team break-out rooms.',
     'Please turn your camera on during the sessions, and especially in the break-out rooms: your teammates need to see who they are working with. Join on time and use your real name.',
     'The language of all sessions is English.',
     'The plenary parts of every session are recorded (one slot when there are two), and the recording and the slides are published on this website (Sessions section) for students who could not attend. Break-out rooms are never recorded. The recordings are shared only with the students of the COIL: when you open one, enter the e-mail address you gave your home teacher, and you will receive a code by e-mail to watch it.',
-    'If you cannot attend a session, tell your home teacher and your team in advance, and watch the recording before the next team meeting. The final presentation (week 8) is the exception: it is compulsory to receive the extra points.',
+    'If you cannot attend a session, tell your home teacher and your team in advance, and watch the recording before the next team meeting.',
   ],
   sessions: [
     {week: 1, recording: [{label: 'Slot A', url: 'https://uses0-my.sharepoint.com/:v:/g/personal/druiz8_us_es/IQChnZx7qU39SKnDmzd62E0wAZt-Xl250Q0siMpVnRV8150?e=w9QCBp'}, {label: 'Slot B', url: 'https://uses0-my.sharepoint.com/:v:/g/personal/druiz8_us_es/IQD1aYDKeXEFSooEEFoQ0WedAYzvtluQK4_1QSleEU4OBxM?e=y0HRPP'}], slides: 'docs/slides/COIL_1_kickoff.pdf', title: 'Kick-off', duration: '45 minutes', poll: '',
@@ -157,16 +158,7 @@ window.COIL_CONTENT = {
         {min: 0, item: 'Regression in R and RStudio with the COIL data: estimating the model and reading the results table, led by Alena Mojsejová.'},
         {min: 0, item: 'Questions from the teams about their own models.'},
       ]},
-    // Week 6 clustering workshop cancelled on 26-nov-2026 (clustering left out of deliverable 2).
-    {week: 8, recording: '', slides: 'docs/slides/COIL_4_final_presentations.pdf', title: 'Final presentations', duration: '45 minutes', poll: '',
-      slots: [{label: 'Slot A', when: 'Date and time to be confirmed', link: ''}, {label: 'Slot B', when: 'Date and time to be confirmed', link: ''}],
-      goal: 'Present your project to students and teachers of the three universities. Compulsory to receive the extra points. The teachers tell each team in which slot it presents.',
-      prepare: ['Join with your camera on, at least while your team presents.', 'Upload your slides (with the dashboard on slide 5) in the Submit section before the session.', 'Rehearse: 5 minutes per team, every member presents a part.'],
-      agenda: [
-        {min: 5, item: 'Opening by the teachers.'},
-        {min: 35, item: 'Team presentations: 5 minutes each + 2 minutes of questions and feedback (about five teams per slot).'},
-        {min: 5, item: 'Closing: next steps (final reflection due on Sunday, extra points and certificates) and group photo.'},
-      ]},
+    // Week 6 clustering workshop cancelled on 26-nov-2026; week 8 session replaced by team videos on 4-dec-2026.
   ],
 
   // Why join: intro, two highlights and a grid of benefits (icon: grade, certificate, globe, portfolio, skills, thesis, internship, network)
@@ -176,7 +168,7 @@ window.COIL_CONTENT = {
       {value: '+1', scale: '/ 10', where: 'University of Seville'},
       {value: '+20', scale: '/ 100', where: 'Technical University of Košice · University of Montenegro'},
     ],
-    pointsNote: 'Extra points on your course grade for students who complete the final presentation.',
+    pointsNote: 'Extra points on your course grade for students who appear in their team\'s final video presentation.',
     certificate: 'Certificate of participation in a Ulysseus European University COIL, signed by three European universities: Seville, Košice and Montenegro. Add it to your CV and LinkedIn.',
     items: [
       {icon: 'globe', title: 'International, from home', text: 'Eight weeks working with students from Spain, Slovakia and Montenegro, without travelling.'},
@@ -214,7 +206,7 @@ window.COIL_CONTENT = {
   // Template files shown in the Submit section (the Word file is built by presentaciones/construir_plantilla.js)
   templateFiles: [
     {title: 'Word template for deliverable 1, the report of deliverable 2 and your final reflection. Keep only the part of your deliverable, replace the grey text and save it as PDF.', files: [['Word', 'docs/COIL_deliverable_template.docx']]},
-    {title: 'PowerPoint template for your final presentation (week 8), with your dashboard on slide 5.', files: [['PowerPoint', 'docs/slides/COIL_student_templates.pptx'], ['PDF', 'docs/slides/COIL_student_templates.pdf']]},
+    {title: 'PowerPoint template for your final video presentation (week 8), with your dashboard on slide 5.', files: [['PowerPoint', 'docs/slides/COIL_student_templates.pptx'], ['PDF', 'docs/slides/COIL_student_templates.pdf']]},
   ],
 
   // Contents of the Word template (charter, topic proposal and data dictionary)
@@ -231,7 +223,7 @@ window.COIL_CONTENT = {
   guide: [
     {title: 'What is this COIL and what will you do?',
       text: ['A COIL (Collaborative Online International Learning) connects your course with courses at two partner universities of the Ulysseus alliance. For eight weeks you will work online in an international team with students from Seville, Košice and Podgorica.',
-        'Together you will choose a socio-economic question, analyse real data from European countries with the methods of your course (Econometrics or Advanced Data Analysis and Visualization), build a dashboard and present your results to everybody in a joint online session. The COIL is part of your own course: you receive credits and are graded by your home university.']},
+        'Together you will choose a socio-economic question, analyse real data from European countries with the methods of your course (Econometrics or Advanced Data Analysis and Visualization), build a dashboard and present your results in a short team video. The COIL is part of your own course: you receive credits and are graded by your home university.']},
     {title: 'Before you start: checklist',
       items: ['Read this guide and the schedule.',
         'Make sure you can use the tool of your course: Power BI, Gretl, Python or R.',
@@ -251,7 +243,7 @@ window.COIL_CONTENT = {
         'Weeks 3–4: prepare the data and explore it. Document every variable and every change you make.',
         'Weeks 5–6: describe your data and estimate a regression (or classification) model, and interpret the results in each national context (deliverable 2, due Thursday 3 December).',
         'Week 7: turn your results into a clear dashboard for a non-specialist audience, give feedback to another team and rehearse.',
-        'Week 8: present to students and teachers of the three universities and write your final reflection (deliverable 3).']},
+        'Week 8: record a 5-minute team video presentation and write your final reflection (deliverable 3).']},
     {title: 'Using the data',
       items: ['Start from the COIL dataset; you may add other sources if you document them.',
         'Always cite the source of each indicator (World Bank, IMF, Eurostat…).',
@@ -260,7 +252,7 @@ window.COIL_CONTENT = {
         'Correlation is not causation: be careful with your conclusions.']},
     {title: 'Deliverables and assessment',
       text: ['There are three deliverables: in week 2, week 6 and week 8 (see the Submit section and the schedule). Each university grades its own students.',
-        'The COIL gives you additional points on top of your course grade: up to 1 extra point (out of 10) at the University of Seville, and up to 20 extra points (out of 100) at the Technical University of Košice and the University of Montenegro. The extra points are awarded to students who complete the final presentation of the project in week 8.'],
+        'The COIL gives you additional points on top of your course grade: up to 1 extra point (out of 10) at the University of Seville, and up to 20 extra points (out of 100) at the Technical University of Košice and the University of Montenegro. The extra points are awarded to students who present their part in the team video presentation (week 8).'],
       items: ['Each deliverable is due on Sunday at 23:59 CET of its week and is uploaded in the Submit section of this website. Exception: deliverable 2 is due on Thursday 3 December.',
         'If you cannot meet a deadline, tell your team and your teacher before the deadline, not after.',
         'Final dashboard: an interactive link, or a PDF or screenshots if Power BI publishing is not allowed in your university account.',
@@ -310,11 +302,11 @@ window.COIL_CONTENT = {
       {q: 'We are in different countries. What about time zones?',
         a: 'Spain, Slovakia and Montenegro are all in the same time zone (CET), so meetings are easy to schedule.'},
     ]},
-    {group: 'Joint sessions', icon: 'video', intro: 'The four online sessions: slots, attendance, links and recordings.', items: [
+    {group: 'Joint sessions', icon: 'video', intro: 'The three online sessions: slots, attendance, links and recordings.', items: [
       {q: 'Why do some sessions have two slots?',
-        a: 'So that every student can attend despite the different timetables of the three universities. The two slots are at different times, and have the same content. Your team attends one slot together, because part of every session is work in team break-out rooms. For the final presentations the teachers assign the slot. The feedback session and the regression workshop are one session for all teams.'},
+        a: 'So that every student can attend despite the different timetables of the three universities. The two slots are at different times, and have the same content. Your team attends one slot together, because part of every session is work in team break-out rooms. The feedback session and the regression workshop are one session for all teams.'},
       {q: 'Are the joint sessions compulsory?',
-        a: 'The final presentation (week 8) is required to receive the extra points. The other three are strongly recommended. If you cannot attend one, tell your home teacher and your team in advance.'},
+        a: 'They are strongly recommended. If you cannot attend one, tell your home teacher and your team in advance. The final presentation is not a session: it is a team video (week 8), and appearing in it is required to receive the extra points.'},
       {q: 'I cannot attend a session. Will I miss it?',
         a: 'No. One slot of every session is recorded and the recording and the slides are published in the Sessions section of this website, usually within two days. Watch it before your next team meeting. Break-out rooms are not recorded, so ask your team what they agreed.'},
       {q: 'Where do I find the session links?',
@@ -330,7 +322,7 @@ window.COIL_CONTENT = {
       {q: 'Who grades me?',
         a: 'Your teacher at your home university, following the rules of your own course.'},
       {q: 'How do I get the extra points and the certificate?',
-        a: 'The extra points (+1 out of 10 at the University of Seville; +20 out of 100 at the Technical University of Košice and the University of Montenegro) go to students who complete the final presentation. You also receive a certificate of participation signed by the three universities.'},
+        a: 'The extra points (+1 out of 10 at the University of Seville; +20 out of 100 at the Technical University of Košice and the University of Montenegro) go to students who present their part in the team video presentation (week 8). You also receive a certificate of participation signed by the three universities.'},
     ]},
     {group: 'AI tools and help', icon: 'help', intro: 'Using AI tools, and where to ask anything else.', items: [
       {q: 'Can I use ChatGPT or other AI tools?',
@@ -348,7 +340,6 @@ window.COIL_CONTENT = {
       {title: 'Feedback on deliverable 1 (week 3)', files: [['PDF', 'docs/slides/COIL_2_feedback_deliverable1.pdf'], ['PowerPoint', 'docs/slides/COIL_2_feedback_deliverable1.pptx']]},
       {title: 'Data workshop: loading the data in Gretl, Power BI, Python and R', files: [['PDF', 'docs/slides/COIL_2_data_workshop.pdf'], ['PowerPoint', 'docs/slides/COIL_2_data_workshop.pptx']]},
       {title: 'Regression workshop in R (week 5), by Alena Mojsejová: health spending and life expectancy in 2023. Put the script next to COIL_dataset.xlsx', files: [['R', 'docs/code/COIL_Regression_2023_Complete.R']]},
-      {title: 'Final presentations (week 8)', files: [['PDF', 'docs/slides/COIL_4_final_presentations.pdf'], ['PowerPoint', 'docs/slides/COIL_4_final_presentations.pptx']]},
     ]},
     {group: 'Methods module (study material)', items: [
       {title: 'Descriptive statistics, correlation, regression, panel data, classification, PCA, clustering and missing values, with COIL data. Menus first; code optional.',
@@ -358,7 +349,7 @@ window.COIL_CONTENT = {
     ]},
     {group: 'Templates for your deliverables', items: [
       {title: 'Word template: deliverable 1, the report of deliverable 2 and your final reflection', files: [['Word', 'docs/COIL_deliverable_template.docx']]},
-      {title: 'PowerPoint template: the six slides of your final presentation (week 8)', files: [['PowerPoint', 'docs/slides/COIL_student_templates.pptx'], ['PDF', 'docs/slides/COIL_student_templates.pdf']]},
+      {title: 'PowerPoint template: the six slides of your final video presentation (week 8)', files: [['PowerPoint', 'docs/slides/COIL_student_templates.pptx'], ['PDF', 'docs/slides/COIL_student_templates.pdf']]},
     ]},
   ],
 
