@@ -95,7 +95,7 @@
     const filas = ss.map((h) => `<li><b>${esc(h.label)}</b> · ${esc(h.when)} ${h.link
       ? `<a class="boton-pdf boton-enlace" href="${esc(h.link)}" target="_blank" rel="noopener">Join ${esc(h.label)}</a>`
       : alguno ? '<span class="pendiente">Link coming soon</span>' : ''}</li>`).join('');
-    const aviso = alguno ? ''
+    const aviso = (alguno || x.held) ? ''
       : x.poll ? `<a class="boton-sec boton-enlace" href="${esc(x.poll)}" target="_blank" rel="noopener">Vote for the dates and times</a>`
       : '<span class="pendiente">The links will be published here before the session</span>';
     return `<ul class="franjas">${filas}</ul>${aviso}`;

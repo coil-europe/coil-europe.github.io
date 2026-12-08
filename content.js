@@ -116,7 +116,7 @@ window.COIL_CONTENT = {
   // poll: link to the vote on the dates and times (e.g. Microsoft Forms), shown until the meeting links are published.
   // slots: when = day and time of each slot; link = its Teams meeting link, pasted here by the teachers ('' = not published yet).
   // recording: link to the recording, pasted after the session ('' = not yet). slides: PDF of the session slides.
-  sessionsIntro: 'There are three joint online sessions with students and teachers of the three universities, on Microsoft Teams, of 45 minutes at most: the kick-off, feedback on your proposals and a regression workshop. The final presentation (week 8) is a video recorded by each team, not a session. Some sessions are given twice, at two different times, so that they fit the timetables of the three universities; others are one session for all teams. If you cannot attend, the recording and the slides of every session are published here afterwards. The rest of the time you work with your team: meet at least once a week, and ask your home teacher whenever you need help.',
+  sessionsIntro: 'There are four joint online sessions with students and teachers of the three universities, on Microsoft Teams, of 45 minutes at most: the kick-off, feedback on your proposals, a regression workshop and a last session on your final video. The final presentation (week 8) is a video recorded by each team, not a session. Some sessions are given twice, at two different times, so that they fit the timetables of the three universities; others are one session for all teams. If you cannot attend, the recording and the slides of every session are published here afterwards. The rest of the time you work with your team: meet at least once a week, and ask your home teacher whenever you need help.',
   sessionRules: [
     'The link to each session is published on this website (Sessions section and Home page). You do not need an account of another university: open the link and join from the browser or the Teams app.',
     'When a session is given in two slots (A and B), the content is the same and your team attends one slot together, because part of the session is work in team break-out rooms.',
@@ -159,6 +159,18 @@ window.COIL_CONTENT = {
         {min: 0, item: 'Questions from the teams about their own models.'},
       ]},
     // Week 6 clustering workshop cancelled on 26-nov-2026; week 8 session replaced by team videos on 4-dec-2026.
+    // Added on 8-dec-2026: last live session (4 December), recap and instructions for the final video.
+    // held: true = the session already took place (no "links will be published" note).
+    {week: 7, held: true, recording: 'https://uses0-my.sharepoint.com/:v:/g/personal/druiz8_us_es/IQAlbu2IhJbUT4fYSE-2tQiUAZYlW70ggaryrtRxUGQgHBE?e=hRKUIB', slides: 'docs/slides/COIL_4_final_video_presentations.pdf', title: 'Last live session: the road to your final video', duration: '45 minutes', poll: '',
+      slots: [{label: 'All teams', when: 'Friday 4 December 2026, 14:00 (Central European time)', link: ''}],
+      goal: 'Look back at the COIL and know exactly how to record and upload your final video and your reflection (deliverable 3).',
+      prepare: ['After the session: use the PowerPoint template (Resources) for your slides and the Word template (Submit) for your reflection.'],
+      agenda: [
+        {min: 5, item: 'Looking back: the COIL in numbers, our journey and our seven teams.'},
+        {min: 10, item: 'The final video: rules, structure of the slides, what makes a good slide and how to record.'},
+        {min: 5, item: 'What to upload and when (Sunday 13 December, 23:59 CET), extra points and your reflection.'},
+        {min: 5, item: 'Questions and group photo.'},
+      ]},
   ],
 
   // Why join: intro, two highlights and a grid of benefits (icon: grade, certificate, globe, portfolio, skills, thesis, internship, network)
@@ -302,7 +314,7 @@ window.COIL_CONTENT = {
       {q: 'We are in different countries. What about time zones?',
         a: 'Spain, Slovakia and Montenegro are all in the same time zone (CET), so meetings are easy to schedule.'},
     ]},
-    {group: 'Joint sessions', icon: 'video', intro: 'The three online sessions: slots, attendance, links and recordings.', items: [
+    {group: 'Joint sessions', icon: 'video', intro: 'The four online sessions: slots, attendance, links and recordings.', items: [
       {q: 'Why do some sessions have two slots?',
         a: 'So that every student can attend despite the different timetables of the three universities. The two slots are at different times, and have the same content. Your team attends one slot together, because part of every session is work in team break-out rooms. The feedback session and the regression workshop are one session for all teams.'},
       {q: 'Are the joint sessions compulsory?',
