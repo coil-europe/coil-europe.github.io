@@ -214,18 +214,35 @@
   document.querySelector('.certificado .icono-grande').innerHTML = icono('certificate');
   $('beneficios').innerHTML = B.items.map((b) => `<article class="beneficio"><div class="icono">${icono(b.icon)}</div><div><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div></article>`).join('');
 
-  // ---------- Home: what is due this week ----------
+  // ---------- Home: what is due this week / edition completed ----------
   {
     const s = enCurso || C.schedule.find((x) => new Date(x.start + 'T00:00:00') > hoy) || C.schedule[C.schedule.length - 1];
     const empezado = !!enCurso;
+    const terminado = hoy > ultimo;
     const fin = (x) => { const d = new Date(x.start + 'T00:00:00'); d.setDate(d.getDate() + 6); d.setHours(23, 59); return d; };
     const prox = C.schedule.find((x) => x.deliverable && finEntrega(x) >= hoy);
     const proxSes = (C.sessions || []).find((x) => fin(C.schedule.find((y) => y.week === x.week)) >= hoy);
-    $('esta-semana').innerHTML = `<p class="etiqueta">${empezado ? 'This week' : 'Coming up'} · Week ${s.week}: ${esc(s.title)}</p>
-      ${prox ? `<p class="esta-entrega">Next deliverable: <strong>${esc(prox.deliverable.name)}</strong> · ${esc(prox.deliverable.who)} · due <strong>${esc(vence(prox))}</strong> ${botonEnvio(prox.deliverable)}</p>` : ''}
-      ${proxSes ? `<p class="esta-entrega">Next joint session: <strong>${esc(proxSes.title)}</strong> (week ${proxSes.week}), ${(proxSes.slots || []).length === 1 ? 'one session for all teams' : 'given twice at two different times'}</p>${franjas(proxSes)}` : ''}
-      <p class="accesos"><a class="boton-pdf" href="#submit">Submit your work</a> <a class="boton-sec" href="#schedule">See the schedule</a> <a class="boton-sec" href="#guide">Read the student guide</a>
-      <a class="boton-sec" href="#benefits">Extra points and certificate</a> <a class="boton-sec" href="#faq">FAQ: do I need to code?</a></p>`;
+    if (terminado) {
+      $('esta-semana').innerHTML = `<p class="etiqueta">First edition completed · ${esc(C.period)}</p>
+        <p class="esta-entrega"><strong>${(C.projects || []).length} international team projects</strong> completed across the University of Seville, Technical University of Košice and University of Montenegro.</p>
+        <p class="accesos"><a class="boton-pdf" href="#projects">Explore the student projects</a> <a class="boton-sec" href="certificates/">Download your certificate</a> <a class="boton-sec" href="#voices">What students say</a> <a class="boton-sec" href="#data">Explore the dataset</a></p>`;
+    } else {
+      $('esta-semana').innerHTML = `<p class="etiqueta">${empezado ? 'This week' : 'Coming up'} · Week ${s.week}: ${esc(s.title)}</p>
+        ${prox ? `<p class="esta-entrega">Next deliverable: <strong>${esc(prox.deliverable.name)}</strong> · ${esc(prox.deliverable.who)} · due <strong>${esc(vence(prox))}</strong> ${botonEnvio(prox.deliverable)}</p>` : ''}
+        ${proxSes ? `<p class="esta-entrega">Next joint session: <strong>${esc(proxSes.title)}</strong> (week ${proxSes.week}), ${(proxSes.slots || []).length === 1 ? 'one session for all teams' : 'given twice at two different times'}</p>${franjas(proxSes)}` : ''}
+        <p class="accesos"><a class="boton-pdf" href="#submit">Submit your work</a> <a class="boton-sec" href="#schedule">See the schedule</a> <a class="boton-sec" href="#guide">Read the student guide</a>
+        <a class="boton-sec" href="#benefits">Extra points and certificate</a> <a class="boton-sec" href="#faq">FAQ: do I need to code?</a></p>`;
+    }
+  }
+
+  // ---------- Home: student voices ----------
+  if ($('voces')) {
+    const V = C.testimonials || [];
+    $('voces').innerHTML = V.map((v) => `<blockquote class="voz" style="--color-uni:${colorUni[v.university] || 'var(--ulysseus)'}">
+      <p class="voz-texto">&ldquo;${esc(v.quote)}&rdquo;</p>
+      <footer class="voz-autor"><strong>Student</strong> · ${esc(v.university)} <span>(${esc(v.country)})</span></footer>
+    </blockquote>`).join('');
+    if (!V.length) $('voices').hidden = true;
   }
 
   // ---------- One section at a time ----------
@@ -268,9 +285,18 @@
 
   // ---------- Projects and resources ----------
   $('proyectos').innerHTML = C.projects.length
-    ? C.projects.map((p) => `<article class="proyecto">${p.image ? `<img src="${esc(p.image)}" alt="">` : ''}
-        <div><h3>${esc(p.team)}</h3><p class="nota">${esc((p.universities || []).join(' · '))}</p><p>${esc(p.topic)}</p>
-        ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Open dashboard</a>` : ''}</div></article>`).join('')
+    ? C.projects.map((p) => `<article class="proyecto-real">
+        <header class="proyecto-real-cab">
+          <span class="proyecto-equipo">${esc(p.team)}</span>
+          <div class="proyecto-unis">${(p.universities || []).map((u) =>
+            `<span class="uni-pill" style="--color-uni:${colorUni[u] || 'var(--ulysseus)'}">${esc(u)}</span>`).join('')}</div>
+        </header>
+        <h4>${esc(p.title || p.topic)}</h4>
+        ${p.question ? `<p class="proyecto-pregunta"><strong>Question:</strong> ${esc(p.question)}</p>` : ''}
+        ${p.finding ? `<p class="proyecto-hallazgo"><strong>Key finding:</strong> ${esc(p.finding)}</p>` : (p.topic && p.title ? `<p>${esc(p.topic)}</p>` : '')}
+        ${p.tools ? `<p class="proyecto-tools">${esc(p.tools)}</p>` : ''}
+        ${p.link ? `<p><a class="boton-sec boton-enlace" href="${esc(p.link)}" target="_blank" rel="noopener">Open dashboard</a></p>` : ''}
+      </article>`).join('')
     : '';
   if (!C.projects.length) $('team-projects').hidden = true;
   const idGrupo = (g) => 'faq-' + g.toLowerCase().replace(/[^a-z]+/g, '-');

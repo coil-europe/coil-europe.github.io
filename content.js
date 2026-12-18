@@ -7,7 +7,7 @@ window.COIL_CONTENT = {
   // The COIL is part of these courses (each student follows one of them at their home university)
   course: 'Econometrics · Advanced Data Analysis and Visualization',
   period: '19 October – 13 December 2026',
-  provisional: true,
+  provisional: false,
 
   universities: [
     {name: 'University of Seville', country: 'Spain', logo: 'img/us.svg', url: 'https://www.us.es'},
@@ -27,8 +27,8 @@ window.COIL_CONTENT = {
   // Team tutor (responsible teacher) of each student team (name as in teachers below), agreed on 22-oct-2026
   teamTutors: {'Team 1': 'Alena Mojsejová', 'Team 2': 'Alena Mojsejová', 'Team 3': 'Alena Mojsejová',
     'Team 4': 'Daniel Ruiz Romera', 'Team 6': 'Daniel Ruiz Romera', 'Team 5': 'Bojan Pejović', 'Team 7': 'Bojan Pejović'},
-  // Name each team chose for itself in deliverable 1 (6-nov-2026); teams 1, 5 and 7 did not choose one
-  teamNames: {'Team 1': 'MoSeKo', 'Team 2': 'Global Analyzers', 'Team 3': 'Analytical Staff', 'Team 4': 'Brainstorm', 'Team 5': 'La Mafia MonteSpania', 'Team 6': 'I Migliori'},
+  // Name each team chose for itself
+  teamNames: {'Team 1': 'MoSeKo', 'Team 2': 'Global Analyzers', 'Team 3': 'Analytical Staff', 'Team 4': 'Brainstorm', 'Team 5': 'La Mafia MonteSpania', 'Team 6': 'I Migliori', 'Team 7': 'R² Thinkers'},
 
   // Teaching team: {name, university, email, photo: 'img/team/file.jpg', bio: one sentence (optional)}
   teachers: [
@@ -286,9 +286,99 @@ window.COIL_CONTENT = {
       text: ['For anything about grades, deadlines or your course, contact your teacher at your home university (see the Team section). For questions about the joint activities or the dataset, any teacher of the COIL can help you.']},
   ],
 
-  // Team projects, added by the teachers after each team submits its link.
-  // {team, universities: ['US','TUKE','UoM'], topic, link, image}
-  projects: [],
+  // Final student team projects from the 2026 edition (team name and findings only, no personal data).
+  projects: [
+    {
+      team: 'Team 1 · MoSeKo',
+      universities: ['University of Seville', 'Technical University of Košice', 'University of Montenegro'],
+      title: 'Renewable energy, electricity prices and heating hardship',
+      question: 'How is GDP per capita associated with renewable energy use across 31 European countries (2011–2021)?',
+      finding: 'Higher GDP per capita was associated with a lower renewable share (−1.27 pp per $10,000), while renewables grew steadily (+0.70 pp/year). Montenegro had the lowest electricity price yet the highest heating hardship (18.0%), showing prices alone do not explain energy poverty.',
+      tools: 'Gretl (Pooled OLS) · Power BI · World Bank & Eurostat',
+    },
+    {
+      team: 'Team 2 · Global Analyzers',
+      universities: ['University of Montenegro'],
+      title: 'Economic catch-up of Slovakia and Montenegro relative to Spain',
+      question: 'How are GDP growth and unemployment associated with the pace of catch-up relative to Spain (2010–2025)?',
+      finding: 'Both Slovakia (+12.8 pp) and Montenegro (+13.0 pp) narrowed their income gap with Spain. Relative GDP growth strongly tracked annual catch-up (+0.68 pp, R² = 0.94), while labour-market disparities persisted.',
+      tools: 'Pooled OLS (HC3 SE) · World Bank WDI',
+    },
+    {
+      team: 'Team 3 · Analytical Staff',
+      universities: ['University of Seville', 'Technical University of Košice', 'University of Montenegro'],
+      title: 'Public education spending and youth unemployment',
+      question: 'Is higher public spending on education associated with lower youth unemployment in Europe (2010–2022)?',
+      finding: 'Across countries, higher spending correlates with lower youth unemployment, but once controlling for GDP and country fixed effects the within-country link disappears (−0.63 pp, p = 0.50). Youth unemployment tracks GDP per capita (+10% GDP ≈ −3.9 pp).',
+      tools: 'Python (Panel FE, PCA, K-Means) · World Bank',
+    },
+    {
+      team: 'Team 4 · Team Brainstorm',
+      universities: ['University of Seville', 'Technical University of Košice', 'University of Montenegro'],
+      title: 'Well-being, fairness and financial strain in Europe',
+      question: 'How are health and caregiving, education and income sufficiency, workplace gender fairness, and safety linked to life satisfaction?',
+      finding: 'Using European Social Survey (ESS Round 11) microdata, four country-specific regression models and dashboards showed how survey weights, economic security and perceived fairness shape life satisfaction differently in Spain, Slovakia and Montenegro.',
+      tools: 'R & RStudio (weighted OLS, HC3) · Gretl · Power BI · ESS Round 11',
+    },
+    {
+      team: 'Team 5 · La Mafia MonteSpania',
+      universities: ['University of Seville', 'University of Montenegro'],
+      title: 'Population ageing, unemployment and public debt',
+      question: 'How do unemployment, brain-drain proxies and population ageing associate with public debt in Spain, Slovakia and Montenegro (2010–2022)?',
+      finding: 'Spain averaged 97.7% debt-to-GDP compared with Montenegro (68.8%) and Slovakia (51.7%). Unemployment showed a consistent positive association with debt (+0.94 pp per 1 pp), while PCA and K-Means placed Spain in the high-debt southern cluster and Slovakia/Montenegro with higher-joblessness peers.',
+      tools: 'Pooled OLS (HC3 SE) · PCA & K-Means · World Bank & IMF',
+    },
+    {
+      team: 'Team 6 · I Migliori',
+      universities: ['University of Seville', 'University of Montenegro'],
+      title: 'Tertiary enrolment and youth unemployment',
+      question: 'Is higher tertiary enrolment associated with lower youth unemployment across 32 European countries (2010–2024)?',
+      finding: 'Higher tertiary enrolment did not significantly reduce youth unemployment in country fixed-effects models (p = 0.74, within R² = 63.7%). Economic growth (log GDP per capita, p < 0.01) and national labour-market institutions were the main drivers.',
+      tools: 'Gretl (Panel FE, Hausman test, clustered SE) · World Bank',
+    },
+    {
+      team: 'Team 7 · R² Thinkers',
+      universities: ['University of Seville', 'University of Montenegro'],
+      title: 'Rising incomes vs. housing affordability',
+      question: 'Are Europeans becoming richer but less able to afford a home across 27 European countries (2010–2025)?',
+      finding: 'Real incomes grew since 2010, but since 2015 real house prices surged ~40% in Spain (+42.5%), Slovakia (+37.5%) and Montenegro (+42.6%), outpacing incomes. Overburden rates fell for incumbent homeowners, revealing a sharp divide for new buyers.',
+      tools: 'R (Fixed Effects, PCA, K-Means) · World Bank, IMF, Eurostat & MONSTAT',
+    },
+  ],
+
+  // Verbatim anonymous student reflections from Deliverable 3 (two per partner university, no personal names).
+  testimonials: [
+    {
+      quote: 'Collaborating across the University of Seville and the University of Montenegro was also a valuable exercise in cross-cultural teamwork. Coordinating definitions early on, dividing the data cleaning, PCA, and R visualizations, and comparing Spain’s post-2008 stagnation with Montenegro’s post-2022 surge enriched our analysis far beyond what any single national case could show.',
+      university: 'University of Seville',
+      country: 'Spain',
+    },
+    {
+      quote: 'Taking part in COIL was my first experience of working on a project in an international team, and I really enjoyed it. I found it an interesting and useful experience, both for data analysis and for teamwork.',
+      university: 'Technical University of Košice',
+      country: 'Slovakia',
+    },
+    {
+      quote: 'They told me how Spanish homes lost about a third of their real value after the 2008 crisis, a crisis my country experienced very differently. Their stories made our numbers feel human, and I hope mine did the same for them.',
+      university: 'University of Montenegro',
+      country: 'Montenegro',
+    },
+    {
+      quote: 'Cultural and institutional differences played a key role when we interpreted our data. Looking at the descriptive numbers alone could be misleading without understanding the local context of each country.',
+      university: 'University of Seville',
+      country: 'Spain',
+    },
+    {
+      quote: 'Overall, COIL strengthened my analytical confidence and showed me how quantitative research can connect different disciplines, countries and perspectives.',
+      university: 'Technical University of Košice',
+      country: 'Slovakia',
+    },
+    {
+      quote: 'Joining the Ulysseus COIL project was one of the nicest parts of my semester because it gave me a chance to step out of my usual routine and see how working with students from other countries feels in real life.',
+      university: 'University of Montenegro',
+      country: 'Montenegro',
+    },
+  ],
 
   // Frequently asked questions, in groups: {group, icon, intro, items: [{q, a}]}. icon: start, team, video, check, help. Keep the answers consistent with the rest of this file.
   faq: [
