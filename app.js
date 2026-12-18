@@ -182,7 +182,8 @@
       + `<td data-label="Who">${esc(s.deliverable.who)}</td><td data-label="Format">${esc(s.deliverable.format)}</td><td data-label="Submit">${botonEnvio(s.deliverable)}</td></tr>`).join('') + '</tbody>';
   if ($('regla-entrega')) $('regla-entrega').innerHTML = `There are <strong>three deliverables</strong>. Each one is due on <strong>${esc(C.deadline)}</strong> of its week and is submitted on ${esc(C.submission)}. Click on a week in the schedule to see exactly what it must include. The other weeks are working weeks.`;
   const nombreInd = Object.fromEntries((window.COIL_DATA ? window.COIL_DATA.indicators : []).map((i) => [i.code, i.name]));
-  const fichasEjemplos = C.examples.map((x, i) => `<article class="ejemplo">
+  if ($('ejemplos-proyectos')) {
+    const fichasEjemplos = (C.examples || []).map((x, i) => `<article class="ejemplo">
       <figure class="ejemplo-foto">${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : ''}
         <span class="ejemplo-num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(x.title)}</h3></figure>
       <div class="ejemplo-cuerpo">
@@ -192,7 +193,8 @@
         <p class="ejemplo-etq">Methods</p><p>${esc(x.methods)}</p>
         ${x.credit ? `<p class="credito">Photo: <a href="${esc(x.credit.url)}" target="_blank" rel="noopener">${esc(x.credit.author)}</a>, ${esc(x.credit.license)}, via Wikimedia Commons</p>` : ''}
       </div></article>`).join('');
-  $('ejemplos-proyectos').innerHTML = fichasEjemplos;
+    $('ejemplos-proyectos').innerHTML = fichasEjemplos;
+  }
   $('plantillas').innerHTML = (C.templateFiles || []).map((it) => `<div class="material"><p>${esc(it.title)}</p><p class="material-enlaces">${it.files.map(([l, f], i) =>
       `<a class="${i ? 'boton-sec' : 'boton-pdf'} boton-enlace" href="${esc(f)}" ${f.endsWith('.pdf') ? 'target="_blank" rel="noopener"' : 'download'}>${esc(l)}</a>`).join(' ')}</p></div>`).join('');
   // simple line icons (24x24, stroke)
@@ -386,18 +388,83 @@
   }).join('');
 
   // ---------- Projects and resources ----------
+  const VCOLOR = {ESP: '#f06878', SVK: '#5ca9ff', MNE: '#f2c744'};
+  function renderVisual(v) {
+    if (!v) return '';
+    if (v.type === 'bars') {
+      const refPct = v.refLine ? Math.min(100, (v.refLine.value / v.max) * 100) : null;
+      return `<div class="pviz">
+        <p class="pviz-cap">${esc(v.caption)}</p>
+        <div class="pviz-bars">
+          ${v.items.map((it) => {
+            const pct = Math.max(8, Math.min(100, (it.value / v.max) * 100));
+            return `<div class="pviz-row">
+              <span class="pviz-lbl">${esc(it.label)}</span>
+              <span class="pviz-track">
+                ${refPct !== null ? `<i class="pviz-ref" style="left:${refPct.toFixed(1)}%" title="${esc(v.refLine.label)}"></i>` : ''}
+                <span class="pviz-fill" style="width:${pct.toFixed(1)}%;background:${VCOLOR[it.color] || '#e55a5a'}"></span>
+              </span>
+              <strong class="pviz-val">${esc(it.text)}</strong>
+            </div>`;
+          }).join('')}
+        </div>
+        ${v.refLine ? `<p class="pviz-note">Dashed line: ${esc(v.refLine.label)}</p>` : ''}
+        ${v.footnote ? `<p class="pviz-note">${esc(v.footnote)}</p>` : ''}
+      </div>`;
+    }
+    if (v.type === 'pairs') {
+      return `<div class="pviz">
+        <div class="pviz-head">
+          <p class="pviz-cap">${esc(v.caption)}</p>
+          <span class="pviz-leg"><i></i>Enrolment <i class="b"></i>Youth unemp.</span>
+        </div>
+        <div class="pviz-pairs">
+          ${v.items.map((it) => {
+            const pa = Math.max(8, Math.min(100, (it.a / v.max) * 100));
+            const pb = Math.max(8, Math.min(100, (it.b / v.max) * 100));
+            return `<div class="pviz-pair">
+              <span class="pviz-lbl">${esc(it.label)}</span>
+              <div class="pviz-pair-tracks">
+                <div class="pviz-sub"><span class="pviz-track"><span class="pviz-fill" style="width:${pa.toFixed(1)}%;background:${VCOLOR[it.color] || '#5ca9ff'}"></span></span><b>${it.a.toFixed(1)}%</b></div>
+                <div class="pviz-sub"><span class="pviz-track"><span class="pviz-fill sub" style="width:${pb.toFixed(1)}%"></span></span><b>${it.b.toFixed(1)}%</b></div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+    if (v.type === 'pillars') {
+      return `<div class="pviz">
+        <p class="pviz-cap">${esc(v.caption)}</p>
+        <div class="pviz-pillars">
+          ${v.items.map((it, idx) => `<div class="pviz-pillar"><span>0${idx + 1}</span><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></div>`).join('')}
+        </div>
+      </div>`;
+    }
+    return '';
+  }
+
   $('proyectos').innerHTML = C.projects.length
     ? C.projects.map((p) => `<article class="proyecto-real">
-        <header class="proyecto-real-cab">
-          <span class="proyecto-equipo">${esc(p.team)}</span>
-          <div class="proyecto-unis">${(p.universities || []).map((u) =>
-            `<span class="uni-pill" style="--color-uni:${colorUni[u] || 'var(--ulysseus)'}">${esc(u)}</span>`).join('')}</div>
-        </header>
-        <h4>${esc(p.title || p.topic)}</h4>
-        ${p.question ? `<p class="proyecto-pregunta"><strong>Question:</strong> ${esc(p.question)}</p>` : ''}
-        ${p.finding ? `<p class="proyecto-hallazgo"><strong>Key finding:</strong> ${esc(p.finding)}</p>` : (p.topic && p.title ? `<p>${esc(p.topic)}</p>` : '')}
-        ${p.tools ? `<p class="proyecto-tools">${esc(p.tools)}</p>` : ''}
-        ${p.link ? `<p><a class="boton-sec boton-enlace" href="${esc(p.link)}" target="_blank" rel="noopener">Open dashboard</a></p>` : ''}
+        <div class="proyecto-hero">
+          <div class="proyecto-hero-top">
+            <span class="proyecto-badge">${esc(p.badge || p.team)}</span>
+            ${p.kpi ? `<span class="proyecto-kpi">${esc(p.kpi)}</span>` : ''}
+          </div>
+          ${renderVisual(p.visual)}
+          <h3>${esc(p.title || p.topic)}</h3>
+        </div>
+        <div class="proyecto-cuerpo">
+          <div class="proyecto-meta">
+            <div class="proyecto-unis">${(p.universities || []).map((u) =>
+              `<span class="uni-pill" style="--color-uni:${colorUni[u] || 'var(--ulysseus)'}">${esc(u)}</span>`).join('')}</div>
+            ${p.scope ? `<span class="proyecto-scope">${esc(p.scope)}</span>` : ''}
+          </div>
+          ${p.question ? `<p class="pregunta">${esc(p.question)}</p>` : ''}
+          ${p.finding ? `<p class="proyecto-hallazgo">${esc(p.finding)}</p>` : ''}
+          ${(p.chips || []).length ? `<ul class="chips proyecto-chips">${p.chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+          ${p.link ? `<p><a class="boton-sec boton-enlace" href="${esc(p.link)}" target="_blank" rel="noopener">Open dashboard</a></p>` : ''}
+        </div>
       </article>`).join('')
     : '';
   if (!C.projects.length) $('team-projects').hidden = true;
