@@ -346,34 +346,40 @@ window.COIL_CONTENT = {
     },
   ],
 
-  // Verbatim anonymous student reflections from Deliverable 3 (two per partner university, no personal names).
+  // Verbatim student reflections from Deliverable 3 (first name only, two per partner university).
   testimonials: [
     {
+      name: 'Sofía',
       quote: 'Collaborating across the University of Seville and the University of Montenegro was also a valuable exercise in cross-cultural teamwork. Coordinating definitions early on, dividing the data cleaning, PCA, and R visualizations, and comparing Spain’s post-2008 stagnation with Montenegro’s post-2022 surge enriched our analysis far beyond what any single national case could show.',
       university: 'University of Seville',
       country: 'Spain',
     },
     {
+      name: 'Pavlo',
       quote: 'Taking part in COIL was my first experience of working on a project in an international team, and I really enjoyed it. I found it an interesting and useful experience, both for data analysis and for teamwork.',
       university: 'Technical University of Košice',
       country: 'Slovakia',
     },
     {
+      name: 'Vladana',
       quote: 'They told me how Spanish homes lost about a third of their real value after the 2008 crisis, a crisis my country experienced very differently. Their stories made our numbers feel human, and I hope mine did the same for them.',
       university: 'University of Montenegro',
       country: 'Montenegro',
     },
     {
+      name: 'Elena',
       quote: 'Cultural and institutional differences played a key role when we interpreted our data. Looking at the descriptive numbers alone could be misleading without understanding the local context of each country.',
       university: 'University of Seville',
       country: 'Spain',
     },
     {
+      name: 'Anna',
       quote: 'Overall, COIL strengthened my analytical confidence and showed me how quantitative research can connect different disciplines, countries and perspectives.',
       university: 'Technical University of Košice',
       country: 'Slovakia',
     },
     {
+      name: 'Milica',
       quote: 'Joining the Ulysseus COIL project was one of the nicest parts of my semester because it gave me a chance to step out of my usual routine and see how working with students from other countries feels in real life.',
       university: 'University of Montenegro',
       country: 'Montenegro',

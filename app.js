@@ -235,14 +235,116 @@
     }
   }
 
-  // ---------- Home: student voices ----------
+  // ---------- Home: student voices (full-width carousel) ----------
   if ($('voces')) {
     const V = C.testimonials || [];
-    $('voces').innerHTML = V.map((v) => `<blockquote class="voz" style="--color-uni:${colorUni[v.university] || 'var(--ulysseus)'}">
-      <p class="voz-texto">&ldquo;${esc(v.quote)}&rdquo;</p>
-      <footer class="voz-autor"><strong>Student</strong> · ${esc(v.university)} <span>(${esc(v.country)})</span></footer>
-    </blockquote>`).join('');
-    if (!V.length) $('voices').hidden = true;
+    if (!V.length) {
+      $('voices').hidden = true;
+    } else {
+      const wrap = $('voces');
+      const INTERVAL = 7000;
+      wrap.innerHTML = `<div class="voces-pista" aria-live="polite">
+          ${V.map((v, i) => `<article class="voz-slide${i === 0 ? ' activa' : ''}" data-i="${i}" style="--color-uni:${colorUni[v.university] || 'var(--ulysseus)'}"${i === 0 ? '' : ' hidden'}>
+            <div class="voz-contenido">
+              <span class="voz-comilla" aria-hidden="true">&ldquo;</span>
+              <blockquote class="voz-texto">${esc(v.quote)}</blockquote>
+              <p class="voz-autor">
+                <span class="voz-punto" aria-hidden="true"></span>
+                <strong>${esc(v.name || 'Student')}</strong>
+                <span class="voz-sep">&middot;</span>
+                <span>${esc(v.university)} (${esc(v.country)})</span>
+              </p>
+            </div>
+          </article>`).join('')}
+        </div>
+        <button class="voz-nav voz-prev" type="button" aria-label="Previous quote">&#8249;</button>
+        <button class="voz-nav voz-next" type="button" aria-label="Next quote">&#8250;</button>
+        <div class="voz-controles">
+          <div class="voz-puntos" role="tablist" aria-label="Choose a student quote">
+            ${V.map((v, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="Quote ${i + 1}: ${esc(v.name || 'Student')}" data-i="${i}" class="${i === 0 ? 'activo' : ''}"></button>`).join('')}
+          </div>
+          <span class="voz-contador" id="voz-contador">1 / ${V.length}</span>
+          <button class="voz-pausa" id="voz-pausa" type="button" aria-label="Pause auto-play">Pause</button>
+        </div>
+        <div class="voz-progreso"><span id="voz-barra"></span></div>`;
+
+      const slides = [...wrap.querySelectorAll('.voz-slide')];
+      const dots = [...wrap.querySelectorAll('.voz-puntos button')];
+      const counter = $('voz-contador');
+      const pauseBtn = $('voz-pausa');
+      const bar = $('voz-barra');
+      let actual = 0;
+      let pausadoManual = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pausadoHover = false;
+      let timer = null;
+
+      function reiniciarBarra() {
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+        void bar.offsetWidth;
+        if (!pausadoManual && !pausadoHover) {
+          bar.style.transition = `width ${INTERVAL}ms linear`;
+          bar.style.width = '100%';
+        }
+      }
+
+      function mostrar(idx) {
+        actual = (idx + V.length) % V.length;
+        slides.forEach((s, i) => {
+          const on = i === actual;
+          s.hidden = !on;
+          s.classList.toggle('activa', on);
+        });
+        dots.forEach((d, i) => {
+          d.classList.toggle('activo', i === actual);
+          d.setAttribute('aria-selected', String(i === actual));
+        });
+        counter.textContent = `${actual + 1} / ${V.length}`;
+        programar();
+      }
+
+      function programar() {
+        clearTimeout(timer);
+        if (pausadoManual || pausadoHover) {
+          bar.style.transition = 'none';
+          bar.style.width = '0%';
+          return;
+        }
+        reiniciarBarra();
+        timer = setTimeout(() => mostrar(actual + 1), INTERVAL);
+      }
+
+      if (pausadoManual) pauseBtn.textContent = 'Play';
+      wrap.querySelector('.voz-prev').addEventListener('click', () => mostrar(actual - 1));
+      wrap.querySelector('.voz-next').addEventListener('click', () => mostrar(actual + 1));
+      dots.forEach((d) => d.addEventListener('click', () => mostrar(+d.dataset.i)));
+      pauseBtn.addEventListener('click', () => {
+        pausadoManual = !pausadoManual;
+        pauseBtn.textContent = pausadoManual ? 'Play' : 'Pause';
+        pauseBtn.setAttribute('aria-label', pausadoManual ? 'Resume auto-play' : 'Pause auto-play');
+        programar();
+      });
+
+      wrap.addEventListener('mouseenter', () => { pausadoHover = true; programar(); });
+      wrap.addEventListener('mouseleave', () => { pausadoHover = false; programar(); });
+      wrap.addEventListener('focusin', () => { pausadoHover = true; programar(); });
+      wrap.addEventListener('focusout', () => { pausadoHover = false; programar(); });
+      wrap.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') mostrar(actual - 1);
+        if (e.key === 'ArrowRight') mostrar(actual + 1);
+      });
+
+      let touchX = null;
+      wrap.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, {passive: true});
+      wrap.addEventListener('touchend', (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
+      }, {passive: true});
+
+      programar();
+    }
   }
 
   // ---------- One section at a time ----------
