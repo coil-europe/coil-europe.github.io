@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates · Comparing Europe with Data · Ulysseus COIL</title>
+<meta name="description" content="Download your official Certificate of Participation for the Ulysseus COIL Comparing Europe with Data.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="theme-color" content="#312a63">
+<link rel="stylesheet" href="../estilos.css?v=56">
+<style>
+  .cert-hero {
+    background: linear-gradient(180deg, var(--fondo-2), #fff);
+    padding: 48px 0 64px;
+    min-height: calc(100vh - 210px);
+  }
+  .cert-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .cert-kicker {
+    color: var(--coral);
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .cert-hero h1 {
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    margin: 0 0 10px;
+  }
+  .cert-lead {
+    color: var(--suave);
+    margin: 0 0 28px;
+    font-size: 1.02rem;
+  }
+  .cert-card {
+    background: #fff;
+    border: 1px solid var(--linea);
+    border-top: 4px solid var(--ulysseus);
+    border-radius: 14px;
+    padding: 28px 26px;
+    box-shadow: 0 8px 28px rgba(49, 42, 99, .06);
+  }
+  .cert-field {
+    margin-bottom: 18px;
+  }
+  .cert-field label {
+    display: block;
+    font-weight: 600;
+    color: var(--ulysseus);
+    margin-bottom: 6px;
+    font-size: .95rem;
+  }
+  .cert-field input {
+    width: 100%;
+    font: inherit;
+    padding: 11px 13px;
+    border: 1px solid #cfcbe0;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--tinta);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .cert-field input:focus {
+    outline: none;
+    border-color: var(--ulysseus);
+    box-shadow: 0 0 0 3px rgba(49, 42, 99, .14);
+  }
+  .cert-field small {
+    display: block;
+    color: var(--suave);
+    margin-top: 5px;
+    font-size: .84rem;
+  }
+  .cert-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--ulysseus);
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background .15s, opacity .15s;
+  }
+  .cert-btn:hover { background: #211b48; }
+  .cert-btn:disabled { opacity: .65; cursor: wait; }
+
+  .cert-msg {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: .94rem;
+  }
+  .cert-msg.error {
+    background: #fde8e8;
+    border: 1px solid #f5bcbc;
+    color: #8f1d1d;
+  }
+  .cert-msg.ok {
+    background: #eef8f1;
+    border: 1px solid #b9e2c5;
+    color: #194d2c;
+  }
+  .cert-meta {
+    margin: 10px 0 14px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #d5ecdc;
+    border-radius: 8px;
+    font-size: .9rem;
+    color: var(--tinta);
+  }
+  .cert-meta p { margin: 3px 0; }
+  .cert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cert-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: .9rem;
+    text-decoration: none;
+  }
+  .cert-actions .act-primary {
+    background: var(--ulysseus);
+    color: #fff;
+  }
+  .cert-actions .act-primary:hover { background: #211b48; }
+  .cert-actions .act-sec {
+    background: #fff;
+    color: var(--ulysseus);
+    border: 1px solid #cfcbe0;
+  }
+  .cert-actions .act-sec:hover { background: var(--fondo-2); }
+
+  .cert-notes {
+    margin-top: 22px;
+    font-size: .88rem;
+    color: var(--suave);
+    line-height: 1.55;
+  }
+  .cert-notes p { margin: 0 0 8px; }
+  nav a.activo { background: var(--fondo-2); color: var(--ulysseus); font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <div class="envoltura cabecera-fila">
+    <a href="../#home" class="logo-ulysseus" aria-label="Ulysseus European University"><img src="../img/ulysseus.svg" alt="Ulysseus European University"></a>
+    <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Sections" id="menu">
+      <a href="../#home">Home</a><a href="../#guide">Guide</a><a href="../#schedule">Schedule</a><a href="../#sessions">Sessions</a><a href="../#submit">Submit</a><a href="../#projects">Projects</a><a href="../#data">Data</a><a href="../#resources">Resources</a><a href="../#team">Team</a><a href="./" class="activo">Certificates</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cert-hero">
+  <div class="cert-wrap">
+    <p class="cert-kicker">Ulysseus COIL &middot; Comparing Europe with Data</p>
+    <h1>Certificate of Participation</h1>
+    <p class="cert-lead">Enter the e-mail address you used to register for the COIL programme (19 October &ndash; 13 December 2026) and the access code shared by your teachers to download your personal PDF certificate.</p>
+
+    <div class="cert-card">
+      <form id="cert-form" novalidate>
+        <div class="cert-field">
+          <label for="cert-email">Registration e-mail</label>
+          <input id="cert-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <small>Use the exact e-mail address where you received the COIL announcements.</small>
+        </div>
+
+        <div class="cert-field">
+          <label for="cert-code">Access code</label>
+          <input id="cert-code" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="Enter the access code" required>
+        </div>
+
+        <button class="cert-btn" id="cert-submit" type="submit">Download certificate (PDF)</button>
+      </form>
+
+      <div id="cert-status" class="cert-msg" role="alert" hidden></div>
+    </div>
+
+    <div class="cert-notes">
+      <p><strong>Privacy:</strong> Each certificate is encrypted and decrypted locally inside your browser. No student names, e-mail addresses or readable certificates are publicly listed on this website.</p>
+      <p><strong>Need help?</strong> If your e-mail is not recognised or you spot any typo in your name, write to the teacher of your home university (see <a href="../#team">Team</a>).</p>
+    </div>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="envoltura pie-fila">
+    <img src="../img/ulysseus.svg" alt="Ulysseus European University" class="pie-logo">
+    <p>This COIL is supported by the Ulysseus Seed Fund (Call V). The Ulysseus Action has received funding from the European Union's Erasmus+ Programme under grant agreement No 101124733. The views and opinions expressed are the sole responsibility of the authors only.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const ITERATIONS = 200000;
+  const form = document.getElementById('cert-form');
+  const emailInput = document.getElementById('cert-email');
+  const codeInput = document.getElementById('cert-code');
+  const submitBtn = document.getElementById('cert-submit');
+  const statusBox = document.getElementById('cert-status');
+  const botonMenu = document.getElementById('boton-menu');
+  const cabecera = document.querySelector('.cabecera');
+
+  let currentBlobUrl = null;
+
+  botonMenu.addEventListener('click', () => {
+    const open = botonMenu.getAttribute('aria-expanded') !== 'true';
+    botonMenu.setAttribute('aria-expanded', String(open));
+    cabecera.classList.toggle('menu-abierto', open);
+  });
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+
+  function toHex(buffer) {
+    return Array.from(new Uint8Array(buffer), (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function showError(msg) {
+    statusBox.className = 'cert-msg error';
+    statusBox.innerHTML = esc(msg);
+    statusBox.hidden = false;
+  }
+
+  function showSuccess(meta, blobUrl) {
+    statusBox.className = 'cert-msg ok';
+    statusBox.innerHTML =
+      '<strong>Certificate ready.</strong> Your download should start automatically.' +
+      '<div class="cert-meta">' +
+      '<p><strong>Name:</strong> ' + esc(meta.name) + '</p>' +
+      '<p><strong>University:</strong> ' + esc(meta.university) + '</p>' +
+      '<p><strong>Certificate ID:</strong> ' + esc(meta.id) + ' &middot; <strong>Issued:</strong> ' + esc(meta.issue_date) + '</p>' +
+      '</div>' +
+      '<div class="cert-actions">' +
+      '<a class="act-primary" href="' + blobUrl + '" download="' + esc(meta.filename) + '">Download PDF again</a>' +
+      '<a class="act-sec" href="' + blobUrl + '" target="_blank" rel="noopener">Open in new tab</a>' +
+      '</div>';
+    statusBox.hidden = false;
+  }
+
+  async function lookupId(emailNorm, codeNorm) {
+    const digest = await crypto.subtle.digest(
+      'SHA-256',
+      enc.encode('ulysseus-coil-2026:lookup:' + emailNorm + ':' + codeNorm)
+    );
+    return toHex(digest).slice(0, 24);
+  }
+
+  async function decryptBlob(arrayBuffer, emailNorm, codeNorm) {
+    const bytes = new Uint8Array(arrayBuffer);
+    if (bytes.length < 4 + 16 + 12 + 16) throw new Error('Invalid file');
+    const magic = dec.decode(bytes.slice(0, 4));
+    if (magic !== 'UCRT') throw new Error('Invalid format');
+
+    const salt = bytes.slice(4, 20);
+    const iv = bytes.slice(20, 32);
+    const ciphertext = bytes.slice(32);
+
+    const baseKey = await crypto.subtle.importKey(
+      'raw',
+      enc.encode(emailNorm + '|' + codeNorm),
+      'PBKDF2',
+      false,
+      ['deriveKey']
+    );
+    const aesKey = await crypto.subtle.deriveKey(
+      {name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256'},
+      baseKey,
+      {name: 'AES-GCM', length: 256},
+      false,
+      ['decrypt']
+    );
+
+    const plainBuf = await crypto.subtle.decrypt({name: 'AES-GCM', iv}, aesKey, ciphertext);
+    const view = new DataView(plainBuf);
+    const metaLen = view.getUint32(0, false);
+    const metaJson = dec.decode(new Uint8Array(plainBuf, 4, metaLen));
+    const meta = JSON.parse(metaJson);
+    const pdfBytes = new Uint8Array(plainBuf, 4 + metaLen);
+    return {meta, pdfBytes};
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusBox.hidden = true;
+
+    if (!window.crypto || !window.crypto.subtle) {
+      showError('Your browser cannot decrypt certificates on an insecure page. Please open this page over HTTPS.');
+      return;
+    }
+
+    const emailNorm = emailInput.value.trim().toLowerCase();
+    const codeNorm = codeInput.value.trim().toUpperCase();
+    if (!emailNorm || !emailNorm.includes('@')) {
+      showError('Please enter a valid registration e-mail address.');
+      emailInput.focus();
+      return;
+    }
+    if (!codeNorm) {
+      showError('Please enter the access code shared by your teachers.');
+      codeInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const prevLabel = submitBtn.textContent;
+    submitBtn.textContent = 'Preparing your certificate...';
+
+    try {
+      const id = await lookupId(emailNorm, codeNorm);
+      const resp = await fetch('vault/' + id + '.bin', {cache: 'no-store'});
+      if (!resp.ok) {
+        showError('No certificate was found for that e-mail and access code. Please check that you entered the exact e-mail used to register for the COIL and the access code sent by your teachers.');
+        return;
+      }
+
+      const buf = await resp.arrayBuffer();
+      const {meta, pdfBytes} = await decryptBlob(buf, emailNorm, codeNorm);
+
+      if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+      const pdfBlob = new Blob([pdfBytes], {type: 'application/pdf'});
+      currentBlobUrl = URL.createObjectURL(pdfBlob);
+
+      showSuccess(meta, currentBlobUrl);
+
+      const link = document.createElement('a');
+      link.href = currentBlobUrl;
+      link.download = meta.filename || 'Ulysseus_COIL_Certificate.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (err) {
+      showError('Could not decrypt the certificate. Please double-check your e-mail and access code, or contact your home university teacher.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = prevLabel;
+    }
+  });
+})();
+</script>
+</body>
+</html>
