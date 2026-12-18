@@ -286,10 +286,11 @@ window.COIL_CONTENT = {
       text: ['For anything about grades, deadlines or your course, contact your teacher at your home university (see the Team section). For questions about the joint activities or the dataset, any teacher of the COIL can help you.']},
   ],
 
-  // Final student team projects from the 2026 edition (team name, verified results and visuals; no personal data).
+  // Final student team projects from the 2026 edition (team name, verified results and photos).
   projects: [
     {
       badge: 'Team 1 · MoSeKo',
+      image: 'img/projects/green.jpg',
       universities: ['University of Seville', 'Technical University of Košice', 'University of Montenegro'],
       title: 'Renewable energy, electricity prices and heating hardship',
       kpi: '−1.27 pp / $10k GDP',
@@ -297,19 +298,10 @@ window.COIL_CONTENT = {
       question: 'How is GDP per capita associated with renewable energy use across European countries?',
       finding: 'Higher GDP per capita was associated with a lower renewable share (−1.27 pp per $10,000), while renewables grew steadily (+0.70 pp/year). Montenegro had the lowest electricity price yet the highest heating hardship (18.0%), showing prices alone do not explain energy poverty.',
       chips: ['Gretl', 'Pooled OLS', 'Power BI', 'World Bank', 'Eurostat'],
-      visual: {
-        type: 'bars',
-        caption: 'Unable to keep home warm (2021, %)',
-        max: 22,
-        items: [
-          {label: 'Montenegro', value: 18.0, text: '18.0%', color: 'MNE'},
-          {label: 'Spain', value: 14.2, text: '14.2%', color: 'ESP'},
-          {label: 'Slovakia', value: 5.8, text: '5.8%', color: 'SVK'},
-        ],
-      },
     },
     {
       badge: 'Team 2 · Global Analyzers',
+      image: 'img/projects/inequality.jpg',
       universities: ['University of Montenegro'],
       title: 'Economic catch-up of Slovakia and Montenegro relative to Spain',
       kpi: 'R² = 0.94',
@@ -317,19 +309,10 @@ window.COIL_CONTENT = {
       question: 'How are GDP growth and unemployment associated with the pace of catch-up relative to Spain?',
       finding: 'Both Slovakia (+12.8 pp) and Montenegro (+13.0 pp) narrowed their income gap with Spain. Relative GDP growth strongly tracked annual catch-up (+0.68 pp per 1 pp growth gap), while labour-market disparities persisted.',
       chips: ['Pooled OLS', 'HC3 SE', 'World Bank WDI'],
-      visual: {
-        type: 'bars',
-        caption: 'Income catch-up vs. Spain (2010–2025, pp)',
-        max: 16,
-        items: [
-          {label: 'Montenegro', value: 13.0, text: '+13.0 pp', color: 'MNE'},
-          {label: 'Slovakia', value: 12.8, text: '+12.8 pp', color: 'SVK'},
-        ],
-        footnote: '2025 unemployment: MNE 13.6% · ESP 10.4% · SVK 5.4%',
-      },
     },
     {
       badge: 'Team 3 · Analytical Staff',
+      image: 'img/projects/education.jpg',
       universities: ['University of Seville', 'Technical University of Košice', 'University of Montenegro'],
       title: 'Public education spending and youth unemployment',
       kpi: '+10% GDP ≈ −3.9 pp',
@@ -337,19 +320,10 @@ window.COIL_CONTENT = {
       question: 'Is higher public spending on education associated with lower youth unemployment in Europe?',
       finding: 'Across countries, higher spending correlates with lower youth unemployment, but once controlling for GDP and country fixed effects the within-country link disappears (−0.63 pp, p = 0.50). Youth unemployment tracks GDP per capita; Spain and Montenegro cluster together.',
       chips: ['Python', 'Panel FE', 'PCA & K-Means', 'World Bank'],
-      visual: {
-        type: 'bars',
-        caption: 'Avg. youth unemployment (2010–2022, %)',
-        max: 50,
-        items: [
-          {label: 'Spain', value: 42.3, text: '42.3%', color: 'ESP'},
-          {label: 'Montenegro', value: 35.4, text: '35.4%', color: 'MNE'},
-          {label: 'Slovakia', value: 24.7, text: '24.7%', color: 'SVK'},
-        ],
-      },
     },
     {
       badge: 'Team 4 · Team Brainstorm',
+      image: 'img/projects/wellbeing.jpg',
       universities: ['University of Seville', 'Technical University of Košice', 'University of Montenegro'],
       title: 'Well-being, fairness and financial strain in Europe',
       kpi: '4 Models · ESS R11',
@@ -357,19 +331,10 @@ window.COIL_CONTENT = {
       question: 'How are health, income sufficiency, workplace fairness and safety linked to life satisfaction?',
       finding: 'Using European Social Survey (ESS Round 11) microdata, four country-specific regression models and dashboards showed how survey weights, economic security and perceived fairness shape life satisfaction differently in Spain, Slovakia and Montenegro.',
       chips: ['R & RStudio', 'Weighted OLS', 'Gretl', 'Power BI', 'ESS Round 11'],
-      visual: {
-        type: 'pillars',
-        caption: 'Four ESS Round 11 analytical dashboards',
-        items: [
-          {title: 'Health & Care', sub: 'Weighted OLS · AIC'},
-          {title: 'Education & Income', sub: 'Perceived strain'},
-          {title: 'Gender Fairness', sub: 'Workplace OLS / HC3'},
-          {title: 'Safety & Economy', sub: 'Country OLS models'},
-        ],
-      },
     },
     {
       badge: 'Team 5 · La Mafia MonteSpania',
+      image: 'img/projects/ageing.jpg',
       universities: ['University of Seville', 'University of Montenegro'],
       title: 'Population ageing, unemployment and public debt',
       kpi: '+0.94 pp debt / unemp.',
@@ -377,20 +342,10 @@ window.COIL_CONTENT = {
       question: 'How do unemployment, brain-drain proxies and population ageing associate with public debt?',
       finding: 'Spain averaged 97.7% debt-to-GDP compared with Montenegro (68.8%) and Slovakia (51.7%). Unemployment showed a consistent positive association with debt, while PCA and K-Means placed Spain in the high-debt southern cluster and Slovakia/Montenegro with higher-joblessness peers.',
       chips: ['Pooled OLS', 'HC3 SE', 'PCA & K-Means', 'World Bank', 'IMF'],
-      visual: {
-        type: 'bars',
-        caption: 'Avg. gross public debt (2010–2022, % GDP)',
-        max: 110,
-        refLine: {value: 68.9, label: 'EU-27 68.9%'},
-        items: [
-          {label: 'Spain', value: 97.7, text: '97.7%', color: 'ESP'},
-          {label: 'Montenegro', value: 68.8, text: '68.8%', color: 'MNE'},
-          {label: 'Slovakia', value: 51.7, text: '51.7%', color: 'SVK'},
-        ],
-      },
     },
     {
       badge: 'Team 6 · I Migliori',
+      image: 'img/projects/digital.jpg',
       universities: ['University of Seville', 'University of Montenegro'],
       title: 'Tertiary enrolment and youth unemployment',
       kpi: 'Within R² = 63.7%',
@@ -398,19 +353,10 @@ window.COIL_CONTENT = {
       question: 'Is higher tertiary enrolment associated with lower youth unemployment across Europe?',
       finding: 'Higher tertiary enrolment did not significantly reduce youth unemployment in country fixed-effects models (p = 0.74). Economic growth (log GDP per capita, p < 0.01) and national labour-market institutions were the main drivers.',
       chips: ['Gretl', 'Panel FE', 'Hausman test', 'World Bank'],
-      visual: {
-        type: 'pairs',
-        caption: 'Tertiary enrolment vs. youth unemployment (%)',
-        max: 100,
-        items: [
-          {label: 'Spain', a: 89.1, b: 40.4, color: 'ESP'},
-          {label: 'Montenegro', a: 59.0, b: 33.8, color: 'MNE'},
-          {label: 'Slovakia', a: 52.6, b: 24.0, color: 'SVK'},
-        ],
-      },
     },
     {
       badge: 'Team 7 · R² Thinkers',
+      image: 'img/projects/housing.jpg',
       universities: ['University of Seville', 'University of Montenegro'],
       title: 'Rising incomes vs. housing affordability',
       kpi: '~+40% since 2015',
@@ -418,21 +364,17 @@ window.COIL_CONTENT = {
       question: 'Are Europeans becoming richer but less able to afford a home?',
       finding: 'Real incomes grew since 2010, but since 2015 real house prices surged ~40% in Spain (+42.5%), Slovakia (+37.5%) and Montenegro (+42.6%), outpacing incomes. Overburden rates fell for incumbent homeowners, revealing a sharp generational divide for new buyers.',
       chips: ['R', 'Fixed Effects', 'PCA & K-Means', 'Eurostat', 'MONSTAT'],
-      visual: {
-        type: 'bars',
-        caption: 'Real house price growth since 2015 (%)',
-        max: 50,
-        items: [
-          {label: 'Montenegro', value: 42.6, text: '+42.6%', color: 'MNE'},
-          {label: 'Spain', value: 42.5, text: '+42.5%', color: 'ESP'},
-          {label: 'Slovakia', value: 37.5, text: '+37.5%', color: 'SVK'},
-        ],
-      },
     },
   ],
 
   // Verbatim student reflections from Deliverable 3 (first name only, two per partner university).
   testimonials: [
+    {
+      name: 'Milica',
+      quote: 'Joining the Ulysseus COIL project was one of the nicest parts of my semester because it gave me a chance to step out of my usual routine and see how working with students from other countries feels in real life.',
+      university: 'University of Montenegro',
+      country: 'Montenegro',
+    },
     {
       name: 'Sofía',
       quote: 'Collaborating across the University of Seville and the University of Montenegro was also a valuable exercise in cross-cultural teamwork. Coordinating definitions early on, dividing the data cleaning, PCA, and R visualizations, and comparing Spain’s post-2008 stagnation with Montenegro’s post-2022 surge enriched our analysis far beyond what any single national case could show.',
@@ -462,12 +404,6 @@ window.COIL_CONTENT = {
       quote: 'Overall, COIL strengthened my analytical confidence and showed me how quantitative research can connect different disciplines, countries and perspectives.',
       university: 'Technical University of Košice',
       country: 'Slovakia',
-    },
-    {
-      name: 'Milica',
-      quote: 'Joining the Ulysseus COIL project was one of the nicest parts of my semester because it gave me a chance to step out of my usual routine and see how working with students from other countries feels in real life.',
-      university: 'University of Montenegro',
-      country: 'Montenegro',
     },
   ],
 

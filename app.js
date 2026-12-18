@@ -388,72 +388,14 @@
   }).join('');
 
   // ---------- Projects and resources ----------
-  const VCOLOR = {ESP: '#f06878', SVK: '#5ca9ff', MNE: '#f2c744'};
-  function renderVisual(v) {
-    if (!v) return '';
-    if (v.type === 'bars') {
-      const refPct = v.refLine ? Math.min(100, (v.refLine.value / v.max) * 100) : null;
-      return `<div class="pviz">
-        <p class="pviz-cap">${esc(v.caption)}</p>
-        <div class="pviz-bars">
-          ${v.items.map((it) => {
-            const pct = Math.max(8, Math.min(100, (it.value / v.max) * 100));
-            return `<div class="pviz-row">
-              <span class="pviz-lbl">${esc(it.label)}</span>
-              <span class="pviz-track">
-                ${refPct !== null ? `<i class="pviz-ref" style="left:${refPct.toFixed(1)}%" title="${esc(v.refLine.label)}"></i>` : ''}
-                <span class="pviz-fill" style="width:${pct.toFixed(1)}%;background:${VCOLOR[it.color] || '#e55a5a'}"></span>
-              </span>
-              <strong class="pviz-val">${esc(it.text)}</strong>
-            </div>`;
-          }).join('')}
-        </div>
-        ${v.refLine ? `<p class="pviz-note">Dashed line: ${esc(v.refLine.label)}</p>` : ''}
-        ${v.footnote ? `<p class="pviz-note">${esc(v.footnote)}</p>` : ''}
-      </div>`;
-    }
-    if (v.type === 'pairs') {
-      return `<div class="pviz">
-        <div class="pviz-head">
-          <p class="pviz-cap">${esc(v.caption)}</p>
-          <span class="pviz-leg"><i></i>Enrolment <i class="b"></i>Youth unemp.</span>
-        </div>
-        <div class="pviz-pairs">
-          ${v.items.map((it) => {
-            const pa = Math.max(8, Math.min(100, (it.a / v.max) * 100));
-            const pb = Math.max(8, Math.min(100, (it.b / v.max) * 100));
-            return `<div class="pviz-pair">
-              <span class="pviz-lbl">${esc(it.label)}</span>
-              <div class="pviz-pair-tracks">
-                <div class="pviz-sub"><span class="pviz-track"><span class="pviz-fill" style="width:${pa.toFixed(1)}%;background:${VCOLOR[it.color] || '#5ca9ff'}"></span></span><b>${it.a.toFixed(1)}%</b></div>
-                <div class="pviz-sub"><span class="pviz-track"><span class="pviz-fill sub" style="width:${pb.toFixed(1)}%"></span></span><b>${it.b.toFixed(1)}%</b></div>
-              </div>
-            </div>`;
-          }).join('')}
-        </div>
-      </div>`;
-    }
-    if (v.type === 'pillars') {
-      return `<div class="pviz">
-        <p class="pviz-cap">${esc(v.caption)}</p>
-        <div class="pviz-pillars">
-          ${v.items.map((it, idx) => `<div class="pviz-pillar"><span>0${idx + 1}</span><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></div>`).join('')}
-        </div>
-      </div>`;
-    }
-    return '';
-  }
-
   $('proyectos').innerHTML = C.projects.length
     ? C.projects.map((p) => `<article class="proyecto-real">
-        <div class="proyecto-hero">
-          <div class="proyecto-hero-top">
-            <span class="proyecto-badge">${esc(p.badge || p.team)}</span>
-            ${p.kpi ? `<span class="proyecto-kpi">${esc(p.kpi)}</span>` : ''}
-          </div>
-          ${renderVisual(p.visual)}
+        <figure class="proyecto-foto">
+          ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}
+          <span class="proyecto-badge">${esc(p.badge || p.team)}</span>
+          ${p.kpi ? `<span class="proyecto-kpi">${esc(p.kpi)}</span>` : ''}
           <h3>${esc(p.title || p.topic)}</h3>
-        </div>
+        </figure>
         <div class="proyecto-cuerpo">
           <div class="proyecto-meta">
             <div class="proyecto-unis">${(p.universities || []).map((u) =>
