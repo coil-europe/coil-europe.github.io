@@ -280,7 +280,7 @@
       let pausadoHover = false;
       let timer = null;
 
-      function reiniciarBarra() {
+      const reiniciarBarraVoz = () => {
         bar.style.transition = 'none';
         bar.style.width = '0%';
         void bar.offsetWidth;
@@ -288,9 +288,9 @@
           bar.style.transition = `width ${INTERVAL}ms linear`;
           bar.style.width = '100%';
         }
-      }
+      };
 
-      function mostrar(idx) {
+      const mostrarVoz = (idx) => {
         actual = (idx + V.length) % V.length;
         slides.forEach((s, i) => {
           const on = i === actual;
@@ -302,38 +302,38 @@
           d.setAttribute('aria-selected', String(i === actual));
         });
         counter.textContent = `${actual + 1} / ${V.length}`;
-        programar();
-      }
+        programarVoz();
+      };
 
-      function programar() {
+      const programarVoz = () => {
         clearTimeout(timer);
         if (pausadoManual || pausadoHover) {
           bar.style.transition = 'none';
           bar.style.width = '0%';
           return;
         }
-        reiniciarBarra();
-        timer = setTimeout(() => mostrar(actual + 1), INTERVAL);
-      }
+        reiniciarBarraVoz();
+        timer = setTimeout(() => mostrarVoz(actual + 1), INTERVAL);
+      };
 
       if (pausadoManual) pauseBtn.textContent = 'Play';
-      wrap.querySelector('.voz-prev').addEventListener('click', () => mostrar(actual - 1));
-      wrap.querySelector('.voz-next').addEventListener('click', () => mostrar(actual + 1));
-      dots.forEach((d) => d.addEventListener('click', () => mostrar(+d.dataset.i)));
+      wrap.querySelector('.voz-prev').addEventListener('click', () => mostrarVoz(actual - 1));
+      wrap.querySelector('.voz-next').addEventListener('click', () => mostrarVoz(actual + 1));
+      dots.forEach((d) => d.addEventListener('click', () => mostrarVoz(+d.dataset.i)));
       pauseBtn.addEventListener('click', () => {
         pausadoManual = !pausadoManual;
         pauseBtn.textContent = pausadoManual ? 'Play' : 'Pause';
         pauseBtn.setAttribute('aria-label', pausadoManual ? 'Resume auto-play' : 'Pause auto-play');
-        programar();
+        programarVoz();
       });
 
-      wrap.addEventListener('mouseenter', () => { pausadoHover = true; programar(); });
-      wrap.addEventListener('mouseleave', () => { pausadoHover = false; programar(); });
-      wrap.addEventListener('focusin', () => { pausadoHover = true; programar(); });
-      wrap.addEventListener('focusout', () => { pausadoHover = false; programar(); });
+      wrap.addEventListener('mouseenter', () => { pausadoHover = true; programarVoz(); });
+      wrap.addEventListener('mouseleave', () => { pausadoHover = false; programarVoz(); });
+      wrap.addEventListener('focusin', () => { pausadoHover = true; programarVoz(); });
+      wrap.addEventListener('focusout', () => { pausadoHover = false; programarVoz(); });
       wrap.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') mostrar(actual - 1);
-        if (e.key === 'ArrowRight') mostrar(actual + 1);
+        if (e.key === 'ArrowLeft') mostrarVoz(actual - 1);
+        if (e.key === 'ArrowRight') mostrarVoz(actual + 1);
       });
 
       let touchX = null;
@@ -342,10 +342,10 @@
         if (touchX === null) return;
         const dx = e.changedTouches[0].clientX - touchX;
         touchX = null;
-        if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 40) mostrarVoz(actual + (dx < 0 ? 1 : -1));
       }, {passive: true});
 
-      programar();
+      programarVoz();
     }
   }
 
